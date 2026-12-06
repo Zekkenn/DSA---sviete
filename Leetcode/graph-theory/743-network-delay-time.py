@@ -13,6 +13,9 @@ class Solution:
         while len(heap) > 0:
             current_w, u = heapq.heappop(heap)
 
+            if current_w > distances[u]:
+                continue
+
             for v, w in adj[u]:
                 dist = current_w + w
                 if distances[v] > dist:
